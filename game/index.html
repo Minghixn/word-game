@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Void — the word game where the vowels vanished</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <h1 class="logo">VOWEL VOID</h1>
+  <p class="tagline">Every vowel in the word has vanished. Put them back.</p>
+
+  <!-- ============ START / HOW TO PLAY ============ -->
+  <section id="screen-start" class="screen active">
+    <div class="rules-card">
+      <h2>How to play</h2>
+      <p><span class="twist">The twist:</span> a mysterious void has swallowed every
+      vowel — A, E, I, O, U — out of each word. Only the consonants are left.
+      Restore the vowels to rescue the word.</p>
+      <p><b>1.</b> Read the category and the clue, then look at the word's skeleton.</p>
+      <p><b>2.</b> Click a glowing blank tile (or use &#8592; &#8594; to move between blanks),
+      then type a vowel — or tap a vowel button below the tiles.</p>
+      <p><b>3.</b> A right vowel locks in green. A wrong vowel costs one spark.
+      Lose all 5 sparks and the void wins.</p>
+      <p><b>4.</b> Rescue all 10 words before the 150-second timer runs out.
+      Longer words and hot streaks score more. Stuck? Hint reveals one vowel for 15 points.</p>
+      <div class="mini-demo" aria-label="Example: B N N with blanks becomes BANANA">
+        <span class="tile">B</span><span class="tile blank">?</span><span class="tile">N</span>
+        <span class="tile blank">?</span><span class="tile">N</span><span class="tile blank">?</span>
+        <span class="tile" style="border:none;background:transparent;width:20px">=</span>
+        <span class="tile filled">B</span><span class="tile filled">A</span><span class="tile filled">N</span>
+        <span class="tile filled">A</span><span class="tile filled">N</span><span class="tile filled">A</span>
+      </div>
+      <p style="text-align:center;color:#c9b8f2">B_N_N_ &nbsp;→&nbsp; <b style="color:#ffd166">BANANA</b> — a fruit monkeys love</p>
+    </div>
+    <div class="key-row">
+      <span class="key">A E I O U</span><span class="key">&#8592; &#8594; move</span>
+      <span class="key">H hint</span><span class="key">Enter start</span><span class="key">M mute</span>
+    </div>
+    <p><button id="btn-start" class="big">▶ &nbsp;Start rescuing words</button></p>
+    <p class="footer">10 words &nbsp;·&nbsp; 150 seconds &nbsp;·&nbsp; 5 sparks &nbsp;·&nbsp; no install, no network, just you and the void</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen">
+    <div class="hud">
+      <span class="stat">Score <b id="hud-score">0</b></span>
+      <span class="stat">Time <b id="hud-time">150</b>s</span>
+      <span class="stat">Streak <b id="hud-streak">0</b></span>
+      <span class="stat sparks" id="hud-sparks" title="Sparks left">✦✦✦✦✦</span>
+    </div>
+    <div class="progress" id="hud-progress">Word 1 of 10</div>
+    <div class="category" id="hud-category">ANIMAL</div>
+    <div class="clue" id="hud-clue"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="message" id="hud-message">Click a glowing blank, then type a vowel.</div>
+    <div class="vowel-bar" id="vowel-bar">
+      <button class="vowel-btn" data-vowel="A">A</button>
+      <button class="vowel-btn" data-vowel="E">E</button>
+      <button class="vowel-btn" data-vowel="I">I</button>
+      <button class="vowel-btn" data-vowel="O">O</button>
+      <button class="vowel-btn" data-vowel="U">U</button>
+    </div>
+    <div class="controls-row">
+      <button id="btn-hint" class="small">💡 Hint (−15 pts)</button>
+      <button id="btn-mute" class="small">🔊 Sound on</button>
+      <button id="btn-quit" class="small">Quit to menu</button>
+    </div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screen-end" class="screen">
+    <div class="end-title win" id="end-title">🎉 YOU BEAT THE VOID!</div>
+    <p id="end-subtitle">All 10 words rescued before time ran out.</p>
+    <div class="final-score">Final score: <b id="end-score">0</b></div>
+    <div class="breakdown" id="end-breakdown"></div>
+    <p><button id="btn-again" class="big">↻ &nbsp;Play again</button></p>
+    <p class="footer">Vowel Void — every vowel restored by you.</p>
+  </section>
+</div>
+
+<script src="words.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
